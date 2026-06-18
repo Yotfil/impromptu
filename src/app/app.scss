@@ -1,0 +1,73 @@
+@use '../styles/mixins' as mix;
+
+// Estilos del shell (BEM). El layout ocupa toda la altura para que el fondo
+// cubra la pantalla y el contenido pueda crecer.
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// Barra superior: comparte el color base (sin bordes ni color propio, regla del
+// neomorfismo). El contenido interno se alinea al contenedor de 1200px.
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--app-bg);
+}
+
+.topbar__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--app-text);
+}
+
+// "Mark" de la marca: icono en relieve neomórfico con el glifo en color de acento
+// (como los iconos de la referencia).
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-lg);
+  color: var(--app-accent);
+  @include mix.neu-raised;
+}
+
+.brand__name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.topbar__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+// El avatar reutiliza `.icon-btn` (neomórfico) pero circular.
+.avatar {
+  border-radius: 50%;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  // Sin contorno al recibir foco programático desde el skip link.
+  outline: none;
+}
