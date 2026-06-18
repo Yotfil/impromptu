@@ -1,1 +1,90 @@
-/* You can add global styles to this file, and also import other style files */
+// ─────────────────────────────────────────────────────────────────────────────
+// HOJA DE ESTILOS GLOBAL — TEMA NEOMÓRFICO
+// ─────────────────────────────────────────────────────────────────────────────
+// Estrategia de CSS escalable:
+//   - `styles/_tokens.scss`  → tokens (espaciado, color, sombras neomórficas).
+//   - `styles/_theme.scss`   → tema personalizado de Angular Material (remapea
+//                              sus variables de sistema a la paleta neomórfica).
+//   - `styles/_mixins.scss`  → mixins reutilizables (card, neu-raised/pressed…).
+//   - Cada componente usa BEM en su .scss propio (encapsulado).
+
+@use 'styles/tokens'; // efectos secundarios: define las variables :root
+@use 'styles/theme';
+@use 'styles/mixins' as mix;
+
+html {
+  height: 100%;
+  @include theme.neumorphic-material();
+
+  // Por defecto seguimos la preferencia del sistema; `ThemeService` fija luego un
+  // valor explícito ('light' | 'dark') con prioridad sobre este.
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family:
+    'Inter',
+    'Roboto',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ── Utilidades globales ──────────────────────────────────────────────────────
+
+// Botón de icono neomórfico (toggle de tema, perfil, navegación). Elevado en
+// reposo, se hunde al presionar (mixin `neu-pressable`).
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  color: var(--app-text);
+  @include mix.neu-pressable;
+
+  &:hover {
+    color: var(--app-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+  }
+}
+
+// Oculta visualmente sin ocultar a lectores de pantalla (regiones aria-live...).
+.visually-hidden {
+  @include mix.visually-hidden;
+}
+
+// Enlace "saltar al contenido": invisible hasta que recibe foco con el teclado.
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--app-surface);
+  color: var(--app-accent);
+  box-shadow: var(--neu-raised);
+  text-decoration: none;
+  font-weight: 600;
+  transform: translateY(-200%); // fuera de pantalla por defecto
+  transition: transform 120ms ease-in;
+
+  &:focus {
+    transform: translateY(0); // aparece al enfocarlo
+  }
+}

@@ -1,0 +1,63 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TOKENS DE DISEÑO — SISTEMA NEOMÓRFICO (Neumorphism)
+// ─────────────────────────────────────────────────────────────────────────────
+// "Design tokens": valores nombrados y reutilizables. Centralizarlos evita
+// "números mágicos" y hace que rediseñar sea cambiar una sola línea.
+//
+// REGLA DE ORO DEL NEOMORFISMO: el fondo, las tarjetas y los botones comparten
+// EXACTAMENTE el mismo color de base. La ilusión 3D NO viene de bordes ni de
+// fondos distintos, sino de DOS sombras opuestas:
+//   · una sombra CLARA arriba-izquierda (la "luz" virtual viene de esa esquina)
+//   · una sombra OSCURA abajo-derecha
+// Invirtiéndolas y poniéndolas `inset` se logra el efecto "hundido".
+//
+// Todos los tokens de color usan `light-dark(claro, oscuro)`: el navegador elige
+// según el `color-scheme` activo (que controla `ThemeService`). Así un único
+// conjunto de reglas sirve para ambos modos.
+
+:root {
+  // Escala de espaciado (base 0.25rem = 4px)
+  --space-xs: 0.25rem; // 4px
+  --space-sm: 0.5rem; //  8px
+  --space-md: 1rem; //   16px
+  --space-lg: 1.5rem; // 24px
+  --space-xl: 2.5rem; // 40px
+
+  // Radios de borde (neomorfismo: esquinas muy suaves, 16–24px)
+  --radius-sm: 12px;
+  --radius-lg: 16px;
+  --radius-card: 22px; // tarjetas y paneles
+  --radius-pill: 50px; // botón de acción totalmente redondeado
+
+  // Ancho máximo del contenido (layout de escritorio)
+  --content-max: 1200px;
+
+  // ── PALETA CROMÁTICA ────────────────────────────────────────────────────────
+  // Modo claro = valores exactos del brief. Modo oscuro = variante neomórfica
+  // equivalente (base oscura con luces/sombras adaptadas).
+  --app-bg: light-dark(#eaeaf2, #2a2c33); //          fondo base (gris lavanda)
+  --app-surface: var(--app-bg); //                    MISMA base que el fondo (regla de oro)
+  --app-surface-soft: var(--app-bg); //               (alias; en neomorfismo no hay 2º color)
+  --app-text: light-dark(#5c6479, #c7ccd9); //        texto principal / iconos activos
+  --app-text-secondary: light-dark(#a9afc0, #7e8492); // texto/iconos secundarios o desactivados
+  --app-accent: light-dark(#007bff, #3b8eff); //      azul eléctrico de acento
+  --app-accent-strong: light-dark(#0067d6, #5a9dff); // acento más intenso (hover)
+  --app-on-accent: #ffffff; //                        texto sobre el azul
+
+  // ── ARQUITECTURA DE SOMBRAS NEOMÓRFICAS ─────────────────────────────────────
+  // Dos colores de sombra (oscura abajo-derecha, clara arriba-izquierda) y, a
+  // partir de ellos, las tres combinaciones de estado.
+  --neu-shadow-dark: light-dark(rgba(163, 177, 198, 0.5), rgba(0, 0, 0, 0.55));
+  --neu-shadow-light: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.045));
+
+  // A. Elevado: el elemento sobresale del fondo.
+  --neu-raised: 9px 9px 16px var(--neu-shadow-dark), -9px -9px 16px var(--neu-shadow-light);
+  // Variante pequeña (chips, puntos, iconos).
+  --neu-raised-sm: 5px 5px 10px var(--neu-shadow-dark), -5px -5px 10px var(--neu-shadow-light);
+  // B. Hundido (inset): el elemento se hunde en la interfaz (inputs, sliders…).
+  --neu-pressed:
+    inset 6px 6px 12px var(--neu-shadow-dark), inset -6px -6px 12px var(--neu-shadow-light);
+
+  // Transición que emula la amortiguación de un botón físico de goma.
+  --app-transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}

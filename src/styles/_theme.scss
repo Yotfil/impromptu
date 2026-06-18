@@ -1,0 +1,61 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// TEMA PERSONALIZADO DE ANGULAR MATERIAL (Material 3) — NEOMÓRFICO
+// ─────────────────────────────────────────────────────────────────────────────
+// Angular Material 3 genera un conjunto de variables de sistema (`--mat-sys-*`)
+// a partir de `mat.theme(...)`. Sus componentes (botones, listas, progress-bar,
+// tooltips…) se pintan con esas variables.
+//
+// Para que Material conviva con el neomorfismo necesitamos dos cosas:
+//   1. Un tema M3 estándar (paleta azul ~ #007BFF y tipografía Inter). Así los
+//      componentes mantienen su comportamiento y accesibilidad oficiales.
+//   2. REMAPEAR las variables de sistema relevantes a nuestra paleta neomórfica
+//      (`--app-*`). Esto hace que TODA superficie de Material comparta el mismo
+//      color base (regla de oro del neomorfismo) y el azul de acento exacto.
+//
+// Mantener este remapeo en un único mixin lo hace explícito y fácil de auditar,
+// respetando la forma "oficial" de personalizar Material.
+
+@use '@angular/material' as mat;
+
+@mixin neumorphic-material {
+  // 1) Tema base de Material 3.
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: 'Inter',
+        brand-family: 'Inter',
+        regular-weight: 400,
+        medium-weight: 500,
+        bold-weight: 700,
+      ),
+      density: 0,
+    )
+  );
+
+  // 2) Remapeo a la paleta neomórfica. Todas las superficies comparten la MISMA
+  //    base (`--app-bg`) para no romper la ilusión de relieve.
+  --mat-sys-background: var(--app-bg);
+  --mat-sys-surface: var(--app-bg);
+  --mat-sys-surface-bright: var(--app-bg);
+  --mat-sys-surface-dim: var(--app-bg);
+  --mat-sys-surface-container-lowest: var(--app-bg);
+  --mat-sys-surface-container-low: var(--app-bg);
+  --mat-sys-surface-container: var(--app-bg);
+  --mat-sys-surface-container-high: var(--app-bg);
+  --mat-sys-surface-container-highest: var(--app-bg);
+
+  --mat-sys-on-surface: var(--app-text);
+  --mat-sys-on-background: var(--app-text);
+  --mat-sys-on-surface-variant: var(--app-text-secondary);
+
+  --mat-sys-primary: var(--app-accent);
+  --mat-sys-on-primary: var(--app-on-accent);
+
+  // En neomorfismo no hay líneas de contorno: la separación la dan las sombras.
+  --mat-sys-outline: transparent;
+  --mat-sys-outline-variant: transparent;
+}
