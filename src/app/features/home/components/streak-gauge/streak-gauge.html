@@ -1,0 +1,15 @@
+<div class="gauge" role="img" [attr.aria-label]="ariaLabel()">
+  <svg class="gauge__svg" viewBox="0 0 120 68" aria-hidden="true">
+    <path class="gauge__track" d="M10 64 A 50 50 0 0 1 110 64" pathLength="100" />
+    <path
+      class="gauge__fill"
+      d="M10 64 A 50 50 0 0 1 110 64"
+      pathLength="100"
+      [style.stroke-dashoffset]="100 - progressPct()"
+    />
+  </svg>
+  <div class="gauge__center">
+    <span class="gauge__value">{{ value() }}</span>
+    <span class="gauge__unit">{{ unitLabel() }}</span>
+  </div>
+</div>

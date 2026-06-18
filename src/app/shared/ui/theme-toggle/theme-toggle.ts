@@ -11,25 +11,12 @@ import { ThemeService } from '@core/theme/theme.service';
  * `ThemeService`. Toda la lógica del tema vive en el servicio; aquí solo
  * pintamos el icono adecuado y exponemos una etiqueta accesible que cambia según
  * el estado (clave para que un lector de pantalla anuncie la acción correcta).
- *
- * Plantilla y estilos en línea por ser un componente diminuto (recomendación de
- * la guía de Angular).
  */
 @Component({
   selector: 'app-theme-toggle',
   imports: [MatIconModule, MatTooltipModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <button
-      type="button"
-      class="icon-btn"
-      [matTooltip]="label()"
-      [attr.aria-label]="label()"
-      (click)="theme.toggle()"
-    >
-      <mat-icon aria-hidden="true">{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
-    </button>
-  `,
+  templateUrl: './theme-toggle.html',
 })
 export class ThemeToggle {
   protected readonly theme = inject(ThemeService);

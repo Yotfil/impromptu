@@ -17,19 +17,8 @@ import { RouterLink } from '@angular/router';
   selector: 'app-practice-card',
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './practice-card.html',
   styleUrl: './practice-card.scss',
-  template: `
-    <section class="practice">
-      <p class="practice__title">{{ eyebrow() }}</p>
-      <h2 class="practice__exercise">{{ exercise() }}</h2>
-      <p class="practice__subtitle">{{ subtitle() }}</p>
-
-      <div class="practice__cta-wrap">
-        <span class="practice__pulse" aria-hidden="true"></span>
-        <a class="practice__cta" [routerLink]="link()">{{ cta() }}</a>
-      </div>
-    </section>
-  `,
 })
 export class PracticeCard {
   /** Título grande (p. ej. "Hablemos de…"). */

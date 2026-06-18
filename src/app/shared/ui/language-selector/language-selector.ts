@@ -16,23 +16,8 @@ import { TranslationService } from '@core/i18n/translation.service';
 @Component({
   selector: 'app-language-selector',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './language-selector.html',
   styleUrl: './language-selector.scss',
-  template: `
-    <div class="lang" role="group" [attr.aria-label]="i18n.t('language.label')">
-      @for (locale of locales; track locale) {
-        <button
-          type="button"
-          class="lang__option"
-          [class.lang__option--active]="i18n.locale() === locale"
-          [attr.aria-pressed]="i18n.locale() === locale"
-          [attr.aria-label]="labelFor(locale)"
-          (click)="i18n.setLocale(locale)"
-        >
-          {{ locale.toUpperCase() }}
-        </button>
-      }
-    </div>
-  `,
 })
 export class LanguageSelector {
   protected readonly i18n = inject(TranslationService);

@@ -10,13 +10,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
   selector: 'app-stat-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './stat-card.html',
   styleUrl: './stat-card.scss',
-  template: `
-    <article class="stat">
-      <p class="stat__label">{{ label() }}</p>
-      <p class="stat__value">{{ value() }}</p>
-    </article>
-  `,
 })
 export class StatCard {
   readonly label = input.required<string>();

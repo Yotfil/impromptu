@@ -19,29 +19,8 @@ import { TranslationService } from '@core/i18n/translation.service';
   selector: 'app-exercise-card',
   imports: [RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './exercise-card.html',
   styleUrl: './exercise-card.scss',
-  template: `
-    @if (available()) {
-      <a class="exercise" [routerLink]="link()">
-        <span class="exercise__icon"
-          ><mat-icon>{{ icon() }}</mat-icon></span
-        >
-        <span class="exercise__title">{{ title() }}</span>
-        <span class="exercise__action">
-          {{ i18n.t('home.featured.open') }}
-          <mat-icon aria-hidden="true">chevron_right</mat-icon>
-        </span>
-      </a>
-    } @else {
-      <div class="exercise exercise--soon" aria-disabled="true">
-        <span class="exercise__icon"
-          ><mat-icon>{{ icon() }}</mat-icon></span
-        >
-        <span class="exercise__title">{{ title() }}</span>
-        <span class="exercise__badge">{{ i18n.t('home.featured.soon') }}</span>
-      </div>
-    }
-  `,
 })
 export class ExerciseCard {
   readonly title = input.required<string>();

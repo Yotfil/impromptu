@@ -19,35 +19,8 @@ import { RouletteStatus } from '../../models/roulette-status';
   selector: 'app-roulette-controls',
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './roulette-controls.html',
   styleUrl: './roulette-controls.scss',
-  template: `
-    <div class="controls">
-      @switch (status()) {
-        @case ('idle') {
-          <button type="button" class="controls__button" (click)="start.emit()">
-            <mat-icon aria-hidden="true">play_arrow</mat-icon>
-            {{ i18n.t('improvise.start') }}
-          </button>
-        }
-        @case ('spinning') {
-          <button
-            type="button"
-            class="controls__button controls__button--stop"
-            (click)="stop.emit()"
-          >
-            <mat-icon aria-hidden="true">stop</mat-icon>
-            {{ i18n.t('improvise.stop') }}
-          </button>
-        }
-        @case ('result') {
-          <button type="button" class="controls__button" (click)="again.emit()">
-            <mat-icon aria-hidden="true">refresh</mat-icon>
-            {{ i18n.t('improvise.again') }}
-          </button>
-        }
-      }
-    </div>
-  `,
 })
 export class RouletteControls {
   /** Estado actual de la ruleta. `required` => el padre debe proveerlo siempre. */

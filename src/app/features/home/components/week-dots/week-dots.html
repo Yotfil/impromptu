@@ -1,0 +1,10 @@
+<ul class="dots" [attr.aria-label]="i18n.t('home.streak.weekProgress')">
+  @for (done of week(); track $index) {
+    <li
+      class="dots__dot"
+      [class.dots__dot--done]="done"
+      [class.dots__dot--today]="$index === todayIndex()"
+      [attr.aria-label]="dayLabel($index, done)"
+    ></li>
+  }
+</ul>

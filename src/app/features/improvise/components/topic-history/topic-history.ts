@@ -17,33 +17,8 @@ import { HistoryItemView } from '../../models/history-item-view';
   selector: 'app-topic-history',
   imports: [MatListModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './topic-history.html',
   styleUrl: './topic-history.scss',
-  template: `
-    <section class="history" [attr.aria-label]="i18n.t('improvise.history.title')">
-      <header class="history__header">
-        <h2 class="history__title">{{ i18n.t('improvise.history.title') }}</h2>
-        @if (items().length > 0) {
-          <button type="button" class="history__clear" (click)="clear.emit()">
-            <mat-icon aria-hidden="true">delete_sweep</mat-icon>
-            {{ i18n.t('improvise.history.clear') }}
-          </button>
-        }
-      </header>
-
-      @if (items().length === 0) {
-        <p class="history__empty">{{ i18n.t('improvise.history.empty') }}</p>
-      } @else {
-        <mat-list>
-          @for (item of items(); track item.drawnAt) {
-            <mat-list-item>
-              <span matListItemTitle class="history__topic">{{ item.text }}</span>
-              <span matListItemMeta class="history__time">{{ formatTime(item.drawnAt) }}</span>
-            </mat-list-item>
-          }
-        </mat-list>
-      }
-    </section>
-  `,
 })
 export class TopicHistory {
   /** Items ya listos para mostrar (texto traducido + marca de tiempo). */

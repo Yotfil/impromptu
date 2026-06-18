@@ -16,19 +16,8 @@ const DAY_MS = 86_400_000;
 @Component({
   selector: 'app-week-dots',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './week-dots.html',
   styleUrl: './week-dots.scss',
-  template: `
-    <ul class="dots" [attr.aria-label]="i18n.t('home.streak.weekProgress')">
-      @for (done of week(); track $index) {
-        <li
-          class="dots__dot"
-          [class.dots__dot--done]="done"
-          [class.dots__dot--today]="$index === todayIndex()"
-          [attr.aria-label]="dayLabel($index, done)"
-        ></li>
-      }
-    </ul>
-  `,
 })
 export class WeekDots {
   /** 7 booleanos (lunes→domingo): true = practicado ese día. */
