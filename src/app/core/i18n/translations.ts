@@ -1,0 +1,178 @@
+import { Locale } from './locale';
+
+/**
+ * El "esquema" de traducciones: cada texto de UI que la app puede mostrar, como
+ * un mapa plano de claves con espacio de nombres por puntos hacia strings.
+ *
+ * Definirlo como una interfaz nos da dos garantías fuertes en tiempo de
+ * compilación:
+ *  1. `TranslationKey` es el conjunto exacto de claves válidas (autocompletado +
+ *     los errores de tipeo se convierten en errores de compilación).
+ *  2. `TRANSLATIONS` (abajo) DEBE proveer todas las claves para todos los
+ *     idiomas, o la compilación falla. Nunca podrás publicar un idioma a medias
+ *     por accidente.
+ */
+export interface TranslationSchema {
+  'app.title': string;
+  'app.tagline': string;
+  'app.skipToContent': string;
+  'app.profile': string;
+  'common.back': string;
+  'language.label': string;
+  'theme.toLight': string;
+  'theme.toDark': string;
+  'home.streak.title': string;
+  'home.streak.dayUnit': string;
+  'home.streak.daysUnit': string;
+  'home.streak.week': string;
+  'home.streak.todayDone': string;
+  'home.streak.todayPending': string;
+  'home.streak.weekProgress': string;
+  'home.streak.done': string;
+  'home.streak.pending': string;
+  'home.stats.current': string;
+  'home.stats.week': string;
+  'home.stats.best': string;
+  'home.stats.total': string;
+  'home.practice.eyebrow': string;
+  'home.practice.exercise': string;
+  'home.practice.subtitle': string;
+  'home.practice.cta': string;
+  'home.featured.title': string;
+  'home.featured.soon': string;
+  'home.featured.open': string;
+  'home.featured.breathing': string;
+  'home.featured.body': string;
+  'home.featured.fear': string;
+  'home.featured.structure': string;
+  'improvise.title': string;
+  'improvise.instructions': string;
+  'improvise.start': string;
+  'improvise.stop': string;
+  'improvise.again': string;
+  'improvise.idleHint': string;
+  'improvise.spinningLabel': string;
+  'improvise.yourTopic': string;
+  'improvise.prepHint': string;
+  'improvise.history.title': string;
+  'improvise.history.empty': string;
+  'improvise.history.clear': string;
+  'category.personal': string;
+  'category.opinion': string;
+  'category.hypothetical': string;
+  'category.abstract': string;
+  'category.professional': string;
+  'category.fun': string;
+}
+
+export type TranslationKey = keyof TranslationSchema;
+
+/** Diccionarios por idioma. El tipo `Record<Locale, ...>` obliga a cubrirlos todos. */
+export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
+  es: {
+    'app.title': 'SpeakUp',
+    'app.tagline': 'Entrena tu oratoria, un reto a la vez',
+    'app.skipToContent': 'Saltar al contenido principal',
+    'app.profile': 'Perfil',
+    'common.back': 'Volver',
+    'language.label': 'Idioma',
+    'theme.toLight': 'Cambiar a tema claro',
+    'theme.toDark': 'Cambiar a tema oscuro',
+    'home.streak.title': 'Racha diaria',
+    'home.streak.dayUnit': 'día',
+    'home.streak.daysUnit': 'días',
+    'home.streak.week': 'Semana',
+    'home.streak.todayDone': '¡Practicaste hoy! Sigue así.',
+    'home.streak.todayPending': 'Aún no practicas hoy. ¡No rompas la cadena!',
+    'home.streak.weekProgress': 'Progreso de esta semana',
+    'home.streak.done': 'practicado',
+    'home.streak.pending': 'pendiente',
+    'home.stats.current': 'Racha actual',
+    'home.stats.week': 'Esta semana',
+    'home.stats.best': 'Mejor racha',
+    'home.stats.total': 'Prácticas totales',
+    'home.practice.eyebrow': 'Hablemos de…',
+    'home.practice.exercise': 'Improvisación rápida',
+    'home.practice.subtitle': 'Tu práctica de hoy',
+    'home.practice.cta': 'Iniciar práctica',
+    'home.featured.title': 'Ejercicios destacados',
+    'home.featured.soon': 'Próximamente',
+    'home.featured.open': 'Abrir',
+    'home.featured.breathing': 'Técnicas de respiración',
+    'home.featured.body': 'Uso del cuerpo',
+    'home.featured.fear': 'Gestión del miedo escénico',
+    'home.featured.structure': 'Estructuración del discurso',
+    'improvise.title': 'Improvisa',
+    'improvise.instructions':
+      'Pulsa Iniciar: los temas girarán durante 4 segundos y se elegirá uno al azar. ¿Listo para hablar?',
+    'improvise.start': 'Iniciar',
+    'improvise.stop': 'Detener',
+    'improvise.again': 'Otra vez',
+    'improvise.idleHint': 'Tu próximo reto de improvisación aparecerá aquí.',
+    'improvise.spinningLabel': 'Eligiendo un tema…',
+    'improvise.yourTopic': 'Tu tema',
+    'improvise.prepHint': 'Tómate unos segundos para ordenar tus ideas y empieza a hablar.',
+    'improvise.history.title': 'Temas recientes',
+    'improvise.history.empty': 'Todavía no has improvisado ningún tema.',
+    'improvise.history.clear': 'Borrar historial',
+    'category.personal': 'Personal',
+    'category.opinion': 'Opinión',
+    'category.hypothetical': 'Hipotético',
+    'category.abstract': 'Abstracto',
+    'category.professional': 'Profesional',
+    'category.fun': 'Divertido',
+  },
+  en: {
+    'app.title': 'SpeakUp',
+    'app.tagline': 'Train your public speaking, one challenge at a time',
+    'app.skipToContent': 'Skip to main content',
+    'app.profile': 'Profile',
+    'common.back': 'Back',
+    'language.label': 'Language',
+    'theme.toLight': 'Switch to light theme',
+    'theme.toDark': 'Switch to dark theme',
+    'home.streak.title': 'Daily streak',
+    'home.streak.dayUnit': 'day',
+    'home.streak.daysUnit': 'days',
+    'home.streak.week': 'Week',
+    'home.streak.todayDone': 'You practiced today! Keep it up.',
+    'home.streak.todayPending': "You haven't practiced today. Don't break the chain!",
+    'home.streak.weekProgress': "This week's progress",
+    'home.streak.done': 'practiced',
+    'home.streak.pending': 'pending',
+    'home.stats.current': 'Current streak',
+    'home.stats.week': 'This week',
+    'home.stats.best': 'Best streak',
+    'home.stats.total': 'Total practices',
+    'home.practice.eyebrow': "Let's talk about…",
+    'home.practice.exercise': 'Quick improvisation',
+    'home.practice.subtitle': "Today's practice",
+    'home.practice.cta': 'Start practice',
+    'home.featured.title': 'Featured exercises',
+    'home.featured.soon': 'Coming soon',
+    'home.featured.open': 'Open',
+    'home.featured.breathing': 'Breathing techniques',
+    'home.featured.body': 'Body language',
+    'home.featured.fear': 'Stage fright management',
+    'home.featured.structure': 'Speech structure',
+    'improvise.title': 'Improvise',
+    'improvise.instructions':
+      'Hit Start: topics will spin for 4 seconds and one will be picked at random. Ready to speak?',
+    'improvise.start': 'Start',
+    'improvise.stop': 'Stop',
+    'improvise.again': 'Again',
+    'improvise.idleHint': 'Your next improvisation challenge will appear here.',
+    'improvise.spinningLabel': 'Picking a topic…',
+    'improvise.yourTopic': 'Your topic',
+    'improvise.prepHint': 'Take a few seconds to gather your thoughts, then start talking.',
+    'improvise.history.title': 'Recent topics',
+    'improvise.history.empty': "You haven't improvised any topic yet.",
+    'improvise.history.clear': 'Clear history',
+    'category.personal': 'Personal',
+    'category.opinion': 'Opinion',
+    'category.hypothetical': 'Hypothetical',
+    'category.abstract': 'Abstract',
+    'category.professional': 'Professional',
+    'category.fun': 'Fun',
+  },
+};
