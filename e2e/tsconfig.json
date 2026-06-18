@@ -1,0 +1,13 @@
+{
+  /* tsconfig dedicado a los tests e2e. Los separa del proyecto Angular para que
+     el compilador de la app no intente incluirlos y para que el editor entienda
+     los tipos de Playwright y de Node en esta carpeta. */
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/e2e",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", "../playwright.config.ts"]
+}

@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+# Documentación de diseño (no se sube al repo)
+/docs
+
 # Node
 /node_modules
 npm-debug.log
@@ -28,6 +31,11 @@ yarn-error.log
 !.vscode/extensions.json
 !.vscode/mcp.json
 .history/*
+
+# Playwright (e2e)
+/test-results
+/playwright-report
+/playwright/.cache
 
 # Miscellaneous
 /.angular/cache
