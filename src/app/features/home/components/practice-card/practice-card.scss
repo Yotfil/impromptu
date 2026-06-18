@@ -1,0 +1,96 @@
+@use '../../../../../styles/mixins' as mix;
+
+.practice {
+  @include mix.card; // tarjeta neomórfica elevada
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+// Título grande (semibold, interlineado ajustado y tracking cerrado: editorial).
+.practice__title {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--app-text);
+}
+
+.practice__exercise {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.practice__subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+.practice__cta-wrap {
+  position: relative;
+  display: flex;
+  margin-top: var(--space-md);
+}
+
+// Botón de acción NEOMÓRFICO: comparte el color base, sobresale en reposo y se
+// hunde al presionar. El glifo y el texto van en el azul de acento para destacar
+// la acción principal sin romper la "física" del neomorfismo.
+.practice__cta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  color: var(--app-accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  @include mix.neu-pressable;
+}
+
+.practice__cta:hover {
+  color: var(--app-accent-strong);
+}
+
+.practice__cta:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 4px;
+}
+
+// "Anillo de pulso": capa detrás del botón que se expande y desvanece en bucle
+// para atraer la mirada. En neomorfismo evitamos un halo de color (azul); usamos
+// un gris neutro derivado del color de sombra, de modo que parezca un pulso de
+// profundidad acorde al estilo. Solo se anima si el usuario NO pidió reducir
+// movimiento (mixin `animate`).
+.practice__pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-pill);
+  background: var(--app-text-secondary);
+  opacity: 0;
+  pointer-events: none;
+  @include mix.animate(pulse-ring 3s ease-out infinite);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}

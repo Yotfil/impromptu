@@ -1,0 +1,95 @@
+@use '../../../../../styles/mixins' as mix;
+
+.exercise {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'icon title'
+    'icon action';
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-md);
+  min-height: 6.5rem;
+  border: none;
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: var(--app-text);
+  background: var(--app-surface);
+}
+
+// Ejercicio disponible: tarjeta elevada que se hunde al presionar (enlace real).
+a.exercise {
+  @include mix.neu-pressable;
+}
+
+a.exercise:hover .exercise__title {
+  color: var(--app-accent);
+}
+
+a.exercise:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+// Icono en relieve, con el glifo en color de acento.
+.exercise__icon {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-lg);
+  color: var(--app-accent);
+  @include mix.neu-raised;
+}
+
+.exercise__title {
+  grid-area: title;
+  align-self: end;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: var(--app-transition);
+}
+
+.exercise__action {
+  grid-area: action;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--app-accent);
+
+  mat-icon {
+    font-size: 1.1rem;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+// Estado "Próximamente": plano (sin relieve) y atenuado, como el estado
+// deshabilitado del brief.
+.exercise--soon {
+  box-shadow: none;
+  opacity: 0.7;
+
+  .exercise__icon {
+    box-shadow: none;
+    color: var(--app-text-secondary);
+  }
+}
+
+.exercise__badge {
+  grid-area: action;
+  align-self: start;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--app-text-secondary);
+}

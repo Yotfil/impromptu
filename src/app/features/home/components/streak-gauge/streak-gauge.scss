@@ -1,0 +1,59 @@
+.gauge {
+  position: relative;
+  width: 100%;
+  max-width: 13rem;
+  margin: 0 auto;
+}
+
+.gauge__svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+// Ambos arcos comparten grosor y extremos redondeados.
+.gauge__track,
+.gauge__fill {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+// Carril del medidor: color tenue derivado del texto secundario para que se
+// distinga del fondo (que comparte color con todo lo demás).
+.gauge__track {
+  stroke: color-mix(in srgb, var(--app-text-secondary) 35%, transparent);
+}
+
+.gauge__fill {
+  stroke: var(--app-accent);
+  stroke-dasharray: 100; // longitud normalizada (pathLength=100 en el SVG)
+  transition: stroke-dashoffset 0.6s ease;
+}
+
+// Número + unidad superpuestos en el centro del semicírculo.
+.gauge__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 0.25rem;
+}
+
+.gauge__value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--app-text);
+}
+
+.gauge__unit {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--app-text-secondary);
+}

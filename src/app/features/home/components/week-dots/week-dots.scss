@@ -1,0 +1,32 @@
+.dots {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Día pendiente: punto HUNDIDO (inset) en el color base.
+.dots__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--app-surface);
+  box-shadow:
+    inset 2px 2px 4px var(--neu-shadow-dark),
+    inset -2px -2px 4px var(--neu-shadow-light);
+  transition: var(--app-transition);
+}
+
+// Día practicado: punto ELEVADO teñido del azul de acento.
+.dots__dot--done {
+  background: var(--app-accent);
+  box-shadow: var(--neu-raised-sm);
+}
+
+// Hoy: anillo de énfasis.
+.dots__dot--today {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}

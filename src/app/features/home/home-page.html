@@ -1,0 +1,62 @@
+<!--
+  Dashboard en patrón Z (escritorio): a la izquierda el "enganche" (racha +
+  métricas), a la derecha el foco (tarjeta de práctica) y los ejercicios.
+  En móvil, una sola columna apilada. La inteligencia está en la clase; la
+  plantilla solo cablea datos a componentes de presentación.
+-->
+<div class="home">
+  <!-- ── Columna izquierda: racha y métricas ─────────────────────────────── -->
+  <section class="home__streak" [attr.aria-label]="i18n.t('home.streak.title')">
+    <article class="home__gauge-card">
+      <h2 class="home__card-title">{{ i18n.t('home.streak.title') }}</h2>
+      <app-streak-gauge
+        [value]="data().current"
+        [unitLabel]="streakUnit()"
+        [progress]="weekProgress()"
+      />
+      <p class="home__streak-status" [class.home__streak-status--done]="data().practicedToday">
+        {{ todayMessage() }}
+      </p>
+    </article>
+
+    <div class="home__stats">
+      <app-stat-card [label]="i18n.t('home.stats.current')" [value]="data().current + ''" />
+      <app-stat-card [label]="i18n.t('home.stats.week')" [value]="weekDoneCount() + ' / 7'" />
+      <app-stat-card [label]="i18n.t('home.stats.best')" [value]="data().best + ''" />
+      <app-stat-card [label]="i18n.t('home.stats.total')" [value]="data().totalSessions + ''" />
+    </div>
+  </section>
+
+  <!-- ── Columna derecha: foco y ejercicios ──────────────────────────────── -->
+  <section class="home__main">
+    <header class="home__week">
+      <div>
+        <p class="home__week-label">{{ i18n.t('home.streak.title') }}</p>
+        <p class="home__week-count">{{ data().current }} {{ streakUnit() }}</p>
+      </div>
+      <app-week-dots [week]="data().week" [todayIndex]="todayIndex" />
+    </header>
+
+    <app-practice-card
+      [eyebrow]="i18n.t('home.practice.eyebrow')"
+      [exercise]="i18n.t('home.practice.exercise')"
+      [subtitle]="i18n.t('home.practice.subtitle')"
+      [cta]="i18n.t('home.practice.cta')"
+      link="/improvise"
+    />
+
+    <section class="home__featured" [attr.aria-label]="i18n.t('home.featured.title')">
+      <h2 class="home__card-title">{{ i18n.t('home.featured.title') }}</h2>
+      <div class="home__featured-grid">
+        @for (ex of featured; track ex.titleKey) {
+          <app-exercise-card
+            [title]="i18n.t(ex.titleKey)"
+            [icon]="ex.icon"
+            [link]="ex.link"
+            [available]="ex.available"
+          />
+        }
+      </div>
+    </section>
+  </section>
+</div>
