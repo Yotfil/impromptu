@@ -1,0 +1,36 @@
+<!--
+  La página compone tres componentes de presentación y les conecta el estado de
+  la ruleta. Toda la "inteligencia" está en la clase; la plantilla solo cablea
+  entradas (inputs) y salidas (outputs).
+
+  Diseño neomórfico: NO hay tarjeta contenedora alrededor del panel y el botón.
+  El panel de tema es una "pantalla" hundida (inset) y el botón queda solo debajo,
+  ambos sobre el mismo fondo base.
+-->
+<div class="improvise">
+  <a class="improvise__back icon-text" routerLink="/">
+    <mat-icon aria-hidden="true">arrow_back</mat-icon>
+    {{ i18n.t('common.back') }}
+  </a>
+
+  <header class="improvise__intro">
+    <h1 class="improvise__title">{{ i18n.t('improvise.title') }}</h1>
+    <p class="improvise__instructions">{{ i18n.t('improvise.instructions') }}</p>
+  </header>
+
+  <app-roulette-display
+    [status]="roulette.status()"
+    [displayedTopic]="roulette.displayedTopic()"
+    [resultTopic]="roulette.result()"
+    [progress]="roulette.progress()"
+  />
+
+  <app-roulette-controls
+    [status]="roulette.status()"
+    (start)="onStart()"
+    (stop)="onStop()"
+    (again)="onStart()"
+  />
+
+  <app-topic-history [items]="historyItems()" (clear)="onClearHistory()" />
+</div>

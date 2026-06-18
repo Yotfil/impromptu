@@ -1,0 +1,99 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Escenario de la ruleta: una "pantalla" HUNDIDA (inset) en el fondo base, como
+// el carril de un input neomórfico. La altura mínima evita saltos de layout
+// entre estados.
+.display {
+  @include mix.neu-pressed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 16rem;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  border-radius: var(--radius-card);
+}
+
+.display__category {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--app-accent);
+}
+
+.display__caption {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+.display__topic {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text);
+  text-wrap: balance; // reparte el texto en líneas más equilibradas
+}
+
+// Durante el giro el tema cambia cada 100 ms y su largo varía (1–3 líneas). Para
+// que la barra de progreso NO salte, reservamos una altura fija (≈3 líneas) y
+// centramos el texto en ella: el layout queda estable sin importar el tema.
+.display__topic--spinning {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.9em; // 3 líneas a line-height 1.3
+}
+
+// El tema final aparece con una entrada suave. Respeta "reducir movimiento".
+.display__topic--result {
+  color: var(--app-accent);
+  @include mix.animate(result-pop 240ms ease-out);
+}
+
+.display__hint {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+// Barra de progreso neomórfica: carril HUNDIDO (inset) en el color base…
+.display__progress {
+  width: min(100%, 24rem);
+  height: 0.9rem;
+  margin-top: var(--space-sm);
+  padding: 3px; // separa el relleno de los bordes hundidos
+  border-radius: var(--radius-pill);
+  background: var(--app-surface);
+  box-shadow:
+    inset 2px 2px 5px var(--neu-shadow-dark),
+    inset -2px -2px 5px var(--neu-shadow-light);
+  overflow: hidden;
+}
+
+// …y el relleno en azul de acento, con un sutil resplandor que lo "ilumina".
+.display__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--app-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--app-accent) 55%, transparent);
+  transition: width 0.1s linear;
+}
+
+@keyframes result-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

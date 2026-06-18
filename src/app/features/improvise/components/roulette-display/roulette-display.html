@@ -1,0 +1,54 @@
+<!--
+  La tarjeta tiene una altura mínima fija para que el layout NO "salte" al pasar
+  de placeholder -> giro -> resultado. Usamos @switch (control flow nativo) para
+  renderizar exactamente un bloque según el estado de la máquina.
+-->
+<section class="display" [attr.data-status]="status()">
+  @switch (status()) {
+    <!-- Estado inicial: invitación a empezar. -->
+    @case ('idle') {
+      <p class="display__hint">{{ i18n.t('improvise.idleHint') }}</p>
+    }
+
+    <!-- Giro: el tema parpadea (oculto a lectores) + barra de progreso. -->
+    @case ('spinning') {
+      @if (categoryKey(); as key) {
+        <span class="display__category">{{ i18n.t(key) }}</span>
+      }
+      <p class="display__caption">{{ i18n.t('improvise.spinningLabel') }}</p>
+      <p class="display__topic display__topic--spinning" aria-hidden="true">
+        {{ displayedText() }}
+      </p>
+      <div
+        class="display__progress"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="progressValue()"
+      >
+        <span class="display__progress-fill" [style.width.%]="progressValue()"></span>
+      </div>
+    }
+
+    <!-- Resultado: el tema final, destacado, con una pista para prepararse. -->
+    @case ('result') {
+      @if (categoryKey(); as key) {
+        <span class="display__category">{{ i18n.t(key) }}</span>
+      }
+      <p class="display__caption">{{ i18n.t('improvise.yourTopic') }}</p>
+      <p class="display__topic display__topic--result">{{ resultText() }}</p>
+      <p class="display__hint">{{ i18n.t('improvise.prepHint') }}</p>
+    }
+  }
+
+  <!--
+    Región viva SOLO para lectores de pantalla. Está oculta visualmente
+    (.visually-hidden) y solo tiene contenido cuando hay resultado, de modo que
+    se anuncia una única vez el tema final, sin el ruido del parpadeo.
+  -->
+  <p class="visually-hidden" aria-live="polite">
+    @if (status() === 'result') {
+      {{ i18n.t('improvise.yourTopic') }}: {{ resultText() }}
+    }
+  </p>
+</section>

@@ -1,0 +1,61 @@
+@use '../../../styles/mixins' as mix;
+
+// Layout de la página (BEM). Sin tarjeta contenedora: el panel y el botón viven
+// directamente sobre el fondo base (neomorfismo).
+
+.improvise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+// Enlace de vuelta al dashboard, como "chip" neomórfico (relieve que se hunde).
+.improvise__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--app-text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  @include mix.neu-pressable;
+
+  &:hover {
+    color: var(--app-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+  }
+
+  mat-icon {
+    font-size: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+.improvise__intro {
+  text-align: center;
+}
+
+.improvise__title {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text);
+}
+
+.improvise__instructions {
+  margin: 0 auto;
+  max-width: 46ch;
+  color: var(--app-text-secondary);
+  font-size: 1rem;
+}

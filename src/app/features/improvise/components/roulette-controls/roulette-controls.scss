@@ -1,0 +1,40 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Botonera. Botón neomórfico: elevado en reposo, se hunde al presionar.
+
+.controls {
+  display: flex;
+  justify-content: center;
+}
+
+.controls__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: 14rem;
+  height: 3.25rem; // objetivo táctil amplio (accesibilidad)
+  padding: 0 var(--space-lg);
+  border: none;
+  border-radius: var(--radius-pill);
+  color: var(--app-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  @include mix.neu-pressable;
+}
+
+.controls__button:hover {
+  color: var(--app-accent-strong);
+}
+
+.controls__button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 4px;
+}
+
+// "Detener" es una acción secundaria: color atenuado para no competir con la
+// acción principal.
+.controls__button--stop {
+  color: var(--app-text-secondary);
+}
