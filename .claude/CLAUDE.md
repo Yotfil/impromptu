@@ -58,7 +58,11 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ---
 
-# 📌 ESTÁNDARES DEL PROYECTO SpeakUp (requeridos por el usuario)
+# 📌 ESTÁNDARES DEL PROYECTO Impromptu (requeridos por el usuario)
+
+> Nombre de la app: **Impromptu** (rebranding desde "SpeakUp" el 2026-07-02).
+> Las claves de `localStorage` conservan el prefijo `speakup.` a propósito
+> (namespace interno; renombrarlas rompería los datos de usuarios existentes).
 
 > Este bloque lo mantiene Claude. El usuario pidió explícitamente que se respete.
 > Si algo de arriba (best practices genéricas) choca con esto, **manda esto**.

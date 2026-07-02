@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('carga la app y muestra el ejercicio en español por defecto', async ({ page }) => {
-  await expect(page.getByText('SpeakUp')).toBeVisible();
+  await expect(page.getByText('Impromptu')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Improvisa' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Iniciar' })).toBeVisible();
 });

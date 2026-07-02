@@ -82,7 +82,7 @@ export type TranslationKey = keyof TranslationSchema;
 /** Diccionarios por idioma. El tipo `Record<Locale, ...>` obliga a cubrirlos todos. */
 export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
   es: {
-    'app.title': 'SpeakUp',
+    'app.title': 'Impromptu',
     'app.tagline': 'Entrena tu oratoria, un reto a la vez',
     'app.skipToContent': 'Saltar al contenido principal',
     'app.profile': 'Perfil',
@@ -147,7 +147,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'category.fun': 'Divertido',
   },
   en: {
-    'app.title': 'SpeakUp',
+    'app.title': 'Impromptu',
     'app.tagline': 'Train your public speaking, one challenge at a time',
     'app.skipToContent': 'Skip to main content',
     'app.profile': 'Profile',
