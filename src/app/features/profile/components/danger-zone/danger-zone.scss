@@ -1,0 +1,73 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Zona de borrado: botones neomórficos apilados. El destructivo usa un rojo
+// suavizado (nunca saturado puro) que respeta la paleta sin gritar.
+
+.danger {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  min-width: 16rem;
+}
+
+.danger__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem; // objetivo táctil amplio (accesibilidad)
+  padding: 0.5rem var(--space-md);
+  border: none;
+  border-radius: var(--radius-pill);
+  color: var(--app-text-secondary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  @include mix.neu-pressable;
+
+  &:hover:not(:disabled) {
+    color: var(--app-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-accent);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    color: color-mix(in srgb, var(--app-text-secondary) 55%, transparent);
+  }
+}
+
+// Acción destructiva y su confirmación: rojo del sistema (token, nunca literal).
+.danger__button--destructive,
+.danger__button--confirm {
+  color: var(--app-danger);
+
+  &:hover:not(:disabled) {
+    color: var(--app-danger-strong);
+  }
+}
+
+// Caja de confirmación: panel HUNDIDO (inset), como "abrir un compartimento".
+.danger__confirm-box {
+  @include mix.neu-pressed;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+}
+
+.danger__question {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.danger__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

@@ -1,0 +1,44 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Tarjeta de sección: superficie elevada del sistema (card neomórfica).
+// En pantallas medianas el texto y el control conviven en una fila.
+.section {
+  @include mix.card;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+
+  @include mix.respond-to('sm') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+}
+
+.section__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.section__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--app-text);
+}
+
+.section__hint {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 0.9rem;
+  color: var(--app-text-secondary);
+}
+
+// El control proyectado no debe encogerse frente al texto.
+.section__control {
+  flex-shrink: 0;
+}

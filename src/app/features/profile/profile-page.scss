@@ -1,0 +1,43 @@
+// Layout de la página de perfil (BEM): pila vertical centrada, como el
+// ejercicio. Las tarjetas de sección ponen el relieve; el fondo es la base.
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+
+  // El chip de volver no debe estirarse al ancho de la columna.
+  app-back-link {
+    align-self: flex-start;
+  }
+}
+
+.profile__intro {
+  text-align: center;
+}
+
+.profile__title {
+  margin: 0 0 var(--space-xs);
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text);
+}
+
+.profile__subtitle {
+  margin: 0 auto;
+  max-width: 46ch;
+  color: var(--app-text-secondary);
+  font-size: 1rem;
+}
+
+// Confirmación visible tras borrar datos (además del anuncio aria-live).
+.profile__status {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--app-accent);
+}

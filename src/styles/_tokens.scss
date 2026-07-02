@@ -43,6 +43,8 @@
   --app-accent: light-dark(#007bff, #3b8eff); //      azul eléctrico de acento
   --app-accent-strong: light-dark(#0067d6, #5a9dff); // acento más intenso (hover)
   --app-on-accent: #ffffff; //                        texto sobre el azul
+  --app-danger: light-dark(#c0392b, #e07b6f); //      acciones destructivas (borrar datos)
+  --app-danger-strong: light-dark(#a93226, #eb9287); // destructivo más intenso (hover)
 
   // ── ARQUITECTURA DE SOMBRAS NEOMÓRFICAS ─────────────────────────────────────
   // Dos colores de sombra (oscura abajo-derecha, clara arriba-izquierda) y, a
