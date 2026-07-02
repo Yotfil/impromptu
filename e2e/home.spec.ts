@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('muestra el dashboard con racha, foco y ejercicios', async ({ page }) => {
-  await expect(page.getByText('SpeakUp')).toBeVisible();
+  await expect(page.getByText('Impromptu')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Racha diaria' })).toBeVisible();
   await expect(page.getByText('Hablemos de')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Ejercicios destacados' })).toBeVisible();

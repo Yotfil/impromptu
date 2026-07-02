@@ -19,11 +19,11 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('renderiza la marca SpeakUp en la barra superior', async () => {
+  it('renderiza la marca Impromptu en la barra superior', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.brand__name')?.textContent).toContain('SpeakUp');
+    expect(compiled.querySelector('.brand__name')?.textContent).toContain('Impromptu');
   });
 });

@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "speakup": {
+    "impromptu": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -59,10 +59,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "speakup:build:production"
+              "buildTarget": "impromptu:build:production"
             },
             "development": {
-              "buildTarget": "speakup:build:development"
+              "buildTarget": "impromptu:build:development"
             }
           },
           "defaultConfiguration": "development"

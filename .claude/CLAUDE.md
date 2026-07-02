@@ -58,7 +58,11 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 ---
 
-# 📌 ESTÁNDARES DEL PROYECTO SpeakUp (requeridos por el usuario)
+# 📌 ESTÁNDARES DEL PROYECTO Impromptu (requeridos por el usuario)
+
+> Nombre de la app: **Impromptu** (rebranding desde "SpeakUp" el 2026-07-02).
+> Las claves de `localStorage` conservan el prefijo `speakup.` a propósito
+> (namespace interno; renombrarlas rompería los datos de usuarios existentes).
 
 > Este bloque lo mantiene Claude. El usuario pidió explícitamente que se respete.
 > Si algo de arriba (best practices genéricas) choca con esto, **manda esto**.
@@ -80,9 +84,8 @@ Dos ramas de larga vida:
 - **`main`** = producción/release (lo desplegado, estable).
 - **`dev`** = integración (donde se acumulan los features antes de un release).
 
-> ⚠️ Estado actual: el repo **aún no tiene remoto en GitHub**. Los pasos de push,
-> links de PR y merges en la nube se activan en cuanto exista; mientras tanto se
-> respeta el modelo de ramas en local y el usuario hace los merges.
+> Remoto: `origin = https://github.com/Yotfil/impromptu.git` (owner `Yotfil`,
+> repo `impromptu`). El flujo completo de push + PRs está ACTIVO.
 
 ### Día a día (features)
 

@@ -13,13 +13,13 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'SpeakUp',
+    title: 'Impromptu',
     loadComponent: () => import('@features/home/home-page').then((m) => m.HomePage),
   },
   // El ejercicio de improvisación.
   {
     path: 'improvise',
-    title: 'SpeakUp · Improvisa',
+    title: 'Impromptu · Improvisa',
     loadComponent: () => import('@features/improvise/improvise-page').then((m) => m.ImprovisePage),
   },
   // Cualquier ruta desconocida vuelve al inicio.
