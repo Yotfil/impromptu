@@ -56,6 +56,11 @@ export class PracticeSessionsService {
     );
   }
 
+  /** Borra todas las sesiones (lo usa el borrado de datos del perfil). */
+  clear(): void {
+    this.sessions.set([]);
+  }
+
   /**
    * Siembra las sesiones a partir del historial antiguo, UNA sola vez en la
    * vida de la instalación. Ver la nota de migración en el comentario de clase.

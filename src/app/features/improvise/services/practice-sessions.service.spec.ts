@@ -34,6 +34,13 @@ describe('PracticeSessionsService', () => {
     expect(service.sessions()[0].spokenSec).toBe(42);
   });
 
+  it('clear vacía las sesiones (racha a cero)', () => {
+    const service = TestBed.inject(PracticeSessionsService);
+    service.add(session());
+    service.clear();
+    expect(service.isEmpty()).toBe(true);
+  });
+
   it('recorta la lista al máximo permitido (cola acotada)', () => {
     const service = TestBed.inject(PracticeSessionsService);
     for (let i = 0; i < PracticeSessionsService.MAX_SESSIONS + 5; i++) {
