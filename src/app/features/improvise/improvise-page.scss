@@ -45,6 +45,13 @@
   text-align: center;
 }
 
+// Escenario del discurso: recibe foco POR CÓDIGO (tabindex="-1") al empezar a
+// hablar. Sin anillo de foco: no es interactivo y el foco programático en un
+// contenedor no debe pintar outline (el foco visible queda para los controles).
+.improvise__stage {
+  outline: none;
+}
+
 .improvise__title {
   margin: 0 0 var(--space-xs);
   font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.25rem);

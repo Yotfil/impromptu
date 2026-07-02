@@ -1,0 +1,72 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Panel de cierre: misma "pantalla" hundida que el resto de fases del ejercicio.
+.done {
+  @include mix.neu-pressed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 16rem;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  border-radius: var(--radius-card);
+}
+
+// Medallón elevado con el icono de celebración: el relieve lo hace "premio".
+.done__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  color: var(--app-accent);
+  @include mix.neu-raised;
+  @include mix.animate(done-pop 240ms ease-out);
+
+  mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.done__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-accent);
+}
+
+.done__message {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+.done__spoken {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+// El dato duro (tiempo hablado) en números tabulares y color de texto pleno.
+.done__spoken-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+}
+
+@keyframes done-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

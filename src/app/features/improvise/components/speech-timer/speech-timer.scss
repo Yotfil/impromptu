@@ -1,0 +1,72 @@
+@use '../../../../../styles/mixins' as mix;
+
+// Pantalla del discurso: panel HUNDIDO (inset) como el escenario de la ruleta,
+// con la misma altura mínima para que el cambio de fase no salte de layout.
+.timer {
+  @include mix.neu-pressed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 16rem;
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+  border-radius: var(--radius-card);
+}
+
+.timer__caption {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--app-text-secondary);
+}
+
+.timer__topic {
+  margin: 0;
+  font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.35rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--app-text);
+  text-wrap: balance;
+}
+
+// El reloj es el protagonista: números grandes y tabulares (mismo ancho por
+// dígito) para que el texto no "baile" al cambiar cada segundo.
+.timer__clock {
+  margin: 0;
+  font-size: clamp(2.75rem, 2rem + 3vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+  transition: var(--app-transition);
+}
+
+// Últimos segundos: aviso VISUAL (además del anuncio aria de la página), porque
+// una señal importante nunca debe depender de un solo sentido (WCAG).
+.timer__clock--ending {
+  color: var(--app-accent);
+}
+
+// Barra de progreso neomórfica: mismo carril hundido que la de la ruleta.
+.timer__progress {
+  width: min(100%, 24rem);
+  height: 0.9rem;
+  margin-top: var(--space-sm);
+  padding: 3px; // separa el relleno de los bordes hundidos
+  border-radius: var(--radius-pill);
+  background: var(--app-surface);
+  box-shadow:
+    inset 2px 2px 5px var(--neu-shadow-dark),
+    inset -2px -2px 5px var(--neu-shadow-light);
+  overflow: hidden;
+}
+
+.timer__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--app-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--app-accent) 55%, transparent);
+  transition: width 1s linear; // acompaña el tick de 1 s del temporizador
+}

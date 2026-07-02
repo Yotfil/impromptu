@@ -1,0 +1,30 @@
+<!--
+  Misma "pantalla" hundida que el escenario de la ruleta, para que el cambio de
+  fase (sorteo -> discurso) no salte de layout. El reloj usa role="timer"
+  (aria-live off implícito): visible y consultable, pero sin spamear al lector
+  de pantalla en cada segundo.
+-->
+<section class="timer">
+  <p class="timer__caption">{{ i18n.t('improvise.yourTopic') }}</p>
+  <p class="timer__topic">{{ topicText() }}</p>
+
+  <p
+    class="timer__clock"
+    [class.timer__clock--ending]="isEnding()"
+    role="timer"
+    [attr.aria-label]="i18n.t('improvise.timer.label')"
+  >
+    {{ clock() }}
+  </p>
+  <p class="timer__caption">{{ i18n.t('improvise.timer.caption') }}</p>
+
+  <div
+    class="timer__progress"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="progressValue()"
+  >
+    <span class="timer__progress-fill" [style.width.%]="progressValue()"></span>
+  </div>
+</section>

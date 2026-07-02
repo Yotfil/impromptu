@@ -1,0 +1,47 @@
+<div class="controls">
+  @switch (phase()) {
+    @case ('idle') {
+      <button type="button" class="controls__button" (click)="start.emit()">
+        <mat-icon aria-hidden="true">play_arrow</mat-icon>
+        {{ i18n.t('improvise.start') }}
+      </button>
+    }
+    @case ('spinning') {
+      <button
+        type="button"
+        class="controls__button controls__button--secondary"
+        (click)="stop.emit()"
+      >
+        <mat-icon aria-hidden="true">stop</mat-icon>
+        {{ i18n.t('improvise.stop') }}
+      </button>
+    }
+    <!-- Tema fijado: la acción principal es hablar; re-sortear es secundaria. -->
+    @case ('prepare') {
+      <button type="button" class="controls__button" (click)="speak.emit()">
+        <mat-icon aria-hidden="true">mic</mat-icon>
+        {{ i18n.t('improvise.speak') }}
+      </button>
+      <button
+        type="button"
+        class="controls__button controls__button--secondary"
+        (click)="redraw.emit()"
+      >
+        <mat-icon aria-hidden="true">refresh</mat-icon>
+        {{ i18n.t('improvise.changeTopic') }}
+      </button>
+    }
+    @case ('speaking') {
+      <button type="button" class="controls__button" (click)="finish.emit()">
+        <mat-icon aria-hidden="true">check</mat-icon>
+        {{ i18n.t('improvise.finishEarly') }}
+      </button>
+    }
+    @case ('done') {
+      <button type="button" class="controls__button" (click)="again.emit()">
+        <mat-icon aria-hidden="true">refresh</mat-icon>
+        {{ i18n.t('improvise.again') }}
+      </button>
+    }
+  }
+</div>

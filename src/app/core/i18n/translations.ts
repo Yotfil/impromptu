@@ -54,6 +54,18 @@ export interface TranslationSchema {
   'improvise.spinningLabel': string;
   'improvise.yourTopic': string;
   'improvise.prepHint': string;
+  'improvise.duration.label': string;
+  'improvise.speak': string;
+  'improvise.changeTopic': string;
+  'improvise.finishEarly': string;
+  'improvise.timer.caption': string;
+  'improvise.timer.label': string;
+  'improvise.timer.started': string;
+  'improvise.timer.halfway': string;
+  'improvise.timer.lastSeconds': string;
+  'improvise.done.title': string;
+  'improvise.done.message': string;
+  'improvise.done.spoken': string;
   'improvise.history.title': string;
   'improvise.history.empty': string;
   'improvise.history.clear': string;
@@ -104,7 +116,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'home.featured.structure': 'Estructuración del discurso',
     'improvise.title': 'Improvisa',
     'improvise.instructions':
-      'Pulsa Iniciar: los temas girarán durante 4 segundos y se elegirá uno al azar. ¿Listo para hablar?',
+      'Pulsa Iniciar y la ruleta elegirá un tema al azar. Después escoge cuánto tiempo hablarás… ¡y a improvisar!',
     'improvise.start': 'Iniciar',
     'improvise.stop': 'Detener',
     'improvise.again': 'Otra vez',
@@ -112,6 +124,18 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'improvise.spinningLabel': 'Eligiendo un tema…',
     'improvise.yourTopic': 'Tu tema',
     'improvise.prepHint': 'Tómate unos segundos para ordenar tus ideas y empieza a hablar.',
+    'improvise.duration.label': 'Duración del discurso',
+    'improvise.speak': 'Empezar a hablar',
+    'improvise.changeTopic': 'Cambiar tema',
+    'improvise.finishEarly': 'Terminé',
+    'improvise.timer.caption': 'Tiempo restante',
+    'improvise.timer.label': 'Cuenta atrás del discurso',
+    'improvise.timer.started': 'Tiempo en marcha. ¡Habla!',
+    'improvise.timer.halfway': 'Vas por la mitad del tiempo.',
+    'improvise.timer.lastSeconds': 'Últimos 10 segundos.',
+    'improvise.done.title': '¡Sesión completada!',
+    'improvise.done.message': 'Gran trabajo. Cada discurso suma a tu racha diaria.',
+    'improvise.done.spoken': 'Tiempo hablado',
     'improvise.history.title': 'Temas recientes',
     'improvise.history.empty': 'Todavía no has improvisado ningún tema.',
     'improvise.history.clear': 'Borrar historial',
@@ -157,7 +181,7 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'home.featured.structure': 'Speech structure',
     'improvise.title': 'Improvise',
     'improvise.instructions':
-      'Hit Start: topics will spin for 4 seconds and one will be picked at random. Ready to speak?',
+      'Hit Start and the roulette will pick a random topic. Then choose how long to speak… and improvise away!',
     'improvise.start': 'Start',
     'improvise.stop': 'Stop',
     'improvise.again': 'Again',
@@ -165,6 +189,18 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'improvise.spinningLabel': 'Picking a topic…',
     'improvise.yourTopic': 'Your topic',
     'improvise.prepHint': 'Take a few seconds to gather your thoughts, then start talking.',
+    'improvise.duration.label': 'Speech length',
+    'improvise.speak': 'Start speaking',
+    'improvise.changeTopic': 'Change topic',
+    'improvise.finishEarly': "I'm done",
+    'improvise.timer.caption': 'Time left',
+    'improvise.timer.label': 'Speech countdown',
+    'improvise.timer.started': 'Timer running. Speak!',
+    'improvise.timer.halfway': 'Halfway through your time.',
+    'improvise.timer.lastSeconds': 'Last 10 seconds.',
+    'improvise.done.title': 'Session complete!',
+    'improvise.done.message': 'Great job. Every speech adds to your daily streak.',
+    'improvise.done.spoken': 'Time spoken',
     'improvise.history.title': 'Recent topics',
     'improvise.history.empty': "You haven't improvised any topic yet.",
     'improvise.history.clear': 'Clear history',

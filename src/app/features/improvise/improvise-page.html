@@ -1,11 +1,12 @@
 <!--
-  La página compone tres componentes de presentación y les conecta el estado de
-  la ruleta. Toda la "inteligencia" está en la clase; la plantilla solo cablea
-  entradas (inputs) y salidas (outputs).
+  La página compone los componentes de presentación según la FASE derivada de
+  las dos máquinas de estados (ruleta + temporizador). Toda la "inteligencia"
+  está en la clase; la plantilla solo cablea entradas (inputs) y salidas
+  (outputs).
 
   Diseño neomórfico: NO hay tarjeta contenedora alrededor del panel y el botón.
-  El panel de tema es una "pantalla" hundida (inset) y el botón queda solo debajo,
-  ambos sobre el mismo fondo base.
+  El "escenario" (ruleta, timer o cierre) es una pantalla hundida (inset) y los
+  botones quedan solos debajo, ambos sobre el mismo fondo base.
 -->
 <div class="improvise">
   <a class="improvise__back icon-text" routerLink="/">
@@ -18,19 +19,55 @@
     <p class="improvise__instructions">{{ i18n.t('improvise.instructions') }}</p>
   </header>
 
-  <app-roulette-display
-    [status]="roulette.status()"
-    [displayedTopic]="roulette.displayedTopic()"
-    [resultTopic]="roulette.result()"
-    [progress]="roulette.progress()"
+  @switch (phase()) {
+    <!-- Discurso en curso: la pantalla es la cuenta atrás. tabindex="-1"
+         permite mover aquí el foco por código sin entrar en el orden de tab. -->
+    @case ('speaking') {
+      <div #speechStage class="improvise__stage" tabindex="-1">
+        <app-speech-timer
+          [topicText]="resultText()"
+          [remainingSec]="timer.remainingSec()"
+          [progress]="timer.progress()"
+        />
+      </div>
+    }
+
+    <!-- Sesión terminada: celebración y tiempo hablado. -->
+    @case ('done') {
+      <app-session-done [spokenSec]="timer.elapsedSec()" />
+    }
+
+    <!-- idle / spinning / prepare: el escenario es la ruleta; en prepare se
+         añade el selector de duración para configurar el discurso. -->
+    @default {
+      <app-roulette-display
+        [status]="roulette.status()"
+        [displayedTopic]="roulette.displayedTopic()"
+        [resultTopic]="roulette.result()"
+        [progress]="roulette.progress()"
+      />
+      @if (phase() === 'prepare') {
+        <app-duration-picker [value]="preferredSec()" (valueChange)="onDurationChange($event)" />
+      }
+    }
+  }
+
+  <app-practice-controls
+    [phase]="phase()"
+    (start)="onDraw()"
+    (stop)="onStop()"
+    (speak)="onSpeak()"
+    (redraw)="onDraw()"
+    (finish)="onFinish()"
+    (again)="onDraw()"
   />
 
-  <app-roulette-controls
-    [status]="roulette.status()"
-    (start)="onStart()"
-    (stop)="onStop()"
-    (again)="onStart()"
-  />
+  <!--
+    Región viva ÚNICA del discurso, oculta visualmente. Vive fuera del @switch
+    para persistir entre fases: una región aria-live debe existir ANTES de que
+    cambie su contenido para que el lector de pantalla anuncie de forma fiable.
+  -->
+  <p class="visually-hidden" aria-live="polite">{{ speechAnnouncement() }}</p>
 
   <app-topic-history [items]="historyItems()" (clear)="onClearHistory()" />
 </div>

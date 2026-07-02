@@ -1,0 +1,16 @@
+<!--
+  Panel de celebración: ocupa el lugar de la "pantalla" del ejercicio con la
+  misma altura mínima (sin saltos de layout). El anuncio para lectores de
+  pantalla lo hace la región aria-live de la página, no este componente.
+-->
+<section class="done">
+  <span class="done__badge">
+    <mat-icon aria-hidden="true">celebration</mat-icon>
+  </span>
+  <h2 class="done__title">{{ i18n.t('improvise.done.title') }}</h2>
+  <p class="done__message">{{ i18n.t('improvise.done.message') }}</p>
+  <p class="done__spoken">
+    {{ i18n.t('improvise.done.spoken') }}:
+    <strong class="done__spoken-value">{{ spokenClock() }}</strong>
+  </p>
+</section>
