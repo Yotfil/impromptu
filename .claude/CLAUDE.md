@@ -84,9 +84,8 @@ Dos ramas de larga vida:
 - **`main`** = producción/release (lo desplegado, estable).
 - **`dev`** = integración (donde se acumulan los features antes de un release).
 
-> ⚠️ Estado actual: el repo **aún no tiene remoto en GitHub**. Los pasos de push,
-> links de PR y merges en la nube se activan en cuanto exista; mientras tanto se
-> respeta el modelo de ramas en local y el usuario hace los merges.
+> Remoto: `origin = https://github.com/Yotfil/impromptu.git` (owner `Yotfil`,
+> repo `impromptu`). El flujo completo de push + PRs está ACTIVO.
 
 ### Día a día (features)
 
