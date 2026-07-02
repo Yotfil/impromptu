@@ -9,6 +9,9 @@
 # Documentación de diseño (no se sube al repo)
 /docs
 
+# Bitácora local de trabajo (registro vivo del proyecto, no se versiona)
+/MEMORY.md
+
 # Node
 /node_modules
 npm-debug.log
