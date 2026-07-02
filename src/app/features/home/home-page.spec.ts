@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { HistoryService } from '@features/improvise/services/history.service';
+import { PracticeSessionsService } from '@features/improvise/services/practice-sessions.service';
 import { HomePage } from './home-page';
 
 describe('HomePage', () => {
@@ -13,7 +13,7 @@ describe('HomePage', () => {
     }).compileComponents();
   });
 
-  it('sin historial muestra una racha de 0 y el CTA de práctica', () => {
+  it('sin sesiones muestra una racha de 0 y el CTA de práctica', () => {
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
@@ -22,10 +22,10 @@ describe('HomePage', () => {
     expect(host.textContent).toContain('Hablemos de');
   });
 
-  it('refleja en la racha una práctica registrada hoy', () => {
-    // Sembramos el historial ANTES de crear el componente.
-    const history = TestBed.inject(HistoryService);
-    history.add(1, Date.now());
+  it('refleja en la racha una sesión de práctica registrada hoy', () => {
+    // Sembramos una sesión real (discurso hablado) ANTES de crear el componente.
+    const sessions = TestBed.inject(PracticeSessionsService);
+    sessions.add({ topicId: 1, startedAt: Date.now(), plannedSec: 60, spokenSec: 60 });
 
     const fixture = TestBed.createComponent(HomePage);
     fixture.detectChanges();
