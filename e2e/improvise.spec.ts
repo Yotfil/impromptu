@@ -37,8 +37,9 @@ test('completa un giro, muestra un tema y lo añade al historial', async ({ page
   await expect(result).toBeVisible({ timeout: 8_000 });
   await expect(result).not.toBeEmpty();
 
-  // Tras el resultado se ofrece repetir y el historial tiene una entrada.
-  await expect(page.getByRole('button', { name: 'Otra vez' })).toBeVisible();
+  // Tras el resultado se ofrece hablar (fase prepare) y el historial crece.
+  await expect(page.getByRole('button', { name: 'Empezar a hablar' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cambiar tema' })).toBeVisible();
   await expect(page.locator('mat-list-item')).toHaveCount(1);
 });
 
@@ -47,7 +48,54 @@ test('permite detener el giro antes de tiempo y fija un tema', async ({ page }) 
   await page.getByRole('button', { name: 'Detener' }).click();
 
   await expect(page.locator('.display__topic--result')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Otra vez' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Empezar a hablar' })).toBeVisible();
+});
+
+test('flujo completo de discurso: hablar, terminar y repetir', async ({ page }) => {
+  // Sorteamos un tema (detención anticipada para no esperar los 4 s).
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await page.getByRole('button', { name: 'Detener' }).click();
+
+  // Fase prepare: elegimos duración y empezamos a hablar.
+  await page.getByRole('button', { name: '90 s' }).click();
+  await page.getByRole('button', { name: 'Empezar a hablar' }).click();
+
+  // Fase speaking: cuenta atrás visible ("Terminé" sin fricción, un solo toque).
+  await expect(page.getByRole('timer')).toBeVisible();
+  await expect(page.getByText('Tiempo restante')).toBeVisible();
+  await page.getByRole('button', { name: 'Terminé' }).click();
+
+  // Fase done: celebración con el tiempo hablado y opción de repetir. Usamos el
+  // rol heading porque el texto también vive en la región aria-live (oculta).
+  await expect(page.getByRole('heading', { name: '¡Sesión completada!' })).toBeVisible();
+  await expect(page.getByText('Tiempo hablado')).toBeVisible();
+
+  // "Otra vez" arranca una nueva ronda (la ruleta vuelve a girar).
+  await page.getByRole('button', { name: 'Otra vez' }).click();
+  await expect(page.getByRole('button', { name: 'Detener' })).toBeVisible();
+});
+
+test('"Cambiar tema" descarta el tema fijado y vuelve a sortear', async ({ page }) => {
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await page.getByRole('button', { name: 'Detener' }).click();
+
+  await page.getByRole('button', { name: 'Cambiar tema' }).click();
+  await expect(page.getByRole('button', { name: 'Detener' })).toBeVisible();
+});
+
+test('la duración elegida se recuerda entre visitas', async ({ page }) => {
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await page.getByRole('button', { name: 'Detener' }).click();
+  await page.getByRole('button', { name: '120 s' }).click();
+  // Esperamos el feedback de la UI: además de validar la selección, garantiza
+  // que la escritura en localStorage ocurrió antes de recargar (sin carreras).
+  await expect(page.getByRole('button', { name: '120 s' })).toHaveAttribute('aria-pressed', 'true');
+
+  // La preferencia vive en localStorage: debe sobrevivir a una recarga.
+  await page.reload();
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await page.getByRole('button', { name: 'Detener' }).click();
+  await expect(page.getByRole('button', { name: '120 s' })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('cambia el idioma a inglés en tiempo real', async ({ page }) => {
