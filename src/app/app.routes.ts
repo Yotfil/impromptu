@@ -22,6 +22,12 @@ export const routes: Routes = [
     title: 'Impromptu · Improvisa',
     loadComponent: () => import('@features/improvise/improvise-page').then((m) => m.ImprovisePage),
   },
+  // Perfil y ajustes del usuario.
+  {
+    path: 'profile',
+    title: 'Impromptu · Perfil',
+    loadComponent: () => import('@features/profile/profile-page').then((m) => m.ProfilePage),
+  },
   // Cualquier ruta desconocida vuelve al inicio.
   { path: '**', redirectTo: '' },
 ];
