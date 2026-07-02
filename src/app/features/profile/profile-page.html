@@ -1,0 +1,42 @@
+<!--
+  Perfil y ajustes: pila de secciones neomórficas. La plantilla solo cablea;
+  la coordinación (borrados, preferencias) vive en la clase.
+-->
+<div class="profile">
+  <app-back-link />
+
+  <header class="profile__intro">
+    <h1 class="profile__title">{{ i18n.t('profile.title') }}</h1>
+    <p class="profile__subtitle">{{ i18n.t('profile.subtitle') }}</p>
+  </header>
+
+  <!-- Idioma: reutiliza el mismo segmentado de la topbar. -->
+  <app-settings-section [title]="i18n.t('language.label')">
+    <app-language-selector />
+  </app-settings-section>
+
+  <!-- Apariencia: el toggle de tema del sistema. -->
+  <app-settings-section [title]="i18n.t('profile.appearance.title')">
+    <app-theme-toggle />
+  </app-settings-section>
+
+  <!-- Práctica: duración por defecto del discurso (misma signal que el ejercicio). -->
+  <app-settings-section
+    [title]="i18n.t('profile.practice.title')"
+    [hint]="i18n.t('profile.practice.hint')"
+  >
+    <app-duration-picker [value]="preferredSec()" (valueChange)="onDurationChange($event)" />
+  </app-settings-section>
+
+  <!-- Mis datos: borrado granular con confirmación en dos pasos. -->
+  <app-settings-section [title]="i18n.t('profile.data.title')" [hint]="i18n.t('profile.data.hint')">
+    <app-danger-zone (clearHistory)="onClearHistory()" (clearAll)="onClearAll()" />
+  </app-settings-section>
+
+  <!-- Resultado del borrado: visible y anunciado (la región vive SIEMPRE en el
+       DOM para que aria-live detecte el cambio de texto de forma fiable). -->
+  @if (clearedMessage()) {
+    <p class="profile__status">{{ clearedMessage() }}</p>
+  }
+  <p class="visually-hidden" aria-live="polite">{{ clearedMessage() }}</p>
+</div>

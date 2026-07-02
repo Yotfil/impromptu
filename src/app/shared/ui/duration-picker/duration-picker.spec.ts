@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { SpeechDuration } from '../../models/speech-duration';
+import { SpeechDuration } from './speech-duration';
 import { DurationPicker } from './duration-picker';
 
 describe('DurationPicker', () => {

@@ -51,6 +51,7 @@ body {
   border: none;
   border-radius: var(--radius-lg);
   color: var(--app-text);
+  text-decoration: none; // también se usa como <a> (p. ej. el avatar → perfil)
   @include mix.neu-pressable;
 
   &:hover {

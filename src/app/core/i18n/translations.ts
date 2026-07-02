@@ -45,6 +45,21 @@ export interface TranslationSchema {
   'home.featured.body': string;
   'home.featured.fear': string;
   'home.featured.structure': string;
+  'profile.title': string;
+  'profile.subtitle': string;
+  'profile.appearance.title': string;
+  'profile.practice.title': string;
+  'profile.practice.hint': string;
+  'profile.data.title': string;
+  'profile.data.hint': string;
+  'profile.data.clearHistory': string;
+  'profile.data.clearHistoryDone': string;
+  'profile.data.clearAll': string;
+  'profile.data.clearAllHint': string;
+  'profile.data.clearAllDone': string;
+  'profile.data.confirmQuestion': string;
+  'profile.data.confirm': string;
+  'profile.data.cancel': string;
   'improvise.title': string;
   'improvise.instructions': string;
   'improvise.start': string;
@@ -114,6 +129,22 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'home.featured.body': 'Uso del cuerpo',
     'home.featured.fear': 'Gestión del miedo escénico',
     'home.featured.structure': 'Estructuración del discurso',
+    'profile.title': 'Perfil y ajustes',
+    'profile.subtitle': 'Personaliza tu práctica. Todo se guarda solo en este dispositivo.',
+    'profile.appearance.title': 'Apariencia',
+    'profile.practice.title': 'Práctica',
+    'profile.practice.hint': 'Se usará como duración por defecto de tus discursos.',
+    'profile.data.title': 'Mis datos',
+    'profile.data.hint': 'Tu historial, sesiones y racha viven únicamente en este navegador.',
+    'profile.data.clearHistory': 'Borrar historial de temas',
+    'profile.data.clearHistoryDone': 'Historial de temas borrado.',
+    'profile.data.clearAll': 'Borrar todos mis datos',
+    'profile.data.clearAllHint':
+      'Borra el historial, las sesiones, la racha y las preferencias de práctica.',
+    'profile.data.clearAllDone': 'Todos tus datos fueron borrados.',
+    'profile.data.confirmQuestion': '¿Seguro? Esta acción no se puede deshacer.',
+    'profile.data.confirm': 'Sí, borrar',
+    'profile.data.cancel': 'Cancelar',
     'improvise.title': 'Improvisa',
     'improvise.instructions':
       'Pulsa Iniciar y la ruleta elegirá un tema al azar. Después escoge cuánto tiempo hablarás… ¡y a improvisar!',
@@ -179,6 +210,21 @@ export const TRANSLATIONS: Record<Locale, TranslationSchema> = {
     'home.featured.body': 'Body language',
     'home.featured.fear': 'Stage fright management',
     'home.featured.structure': 'Speech structure',
+    'profile.title': 'Profile & settings',
+    'profile.subtitle': 'Make the practice yours. Everything is stored on this device only.',
+    'profile.appearance.title': 'Appearance',
+    'profile.practice.title': 'Practice',
+    'profile.practice.hint': 'Used as the default length for your speeches.',
+    'profile.data.title': 'My data',
+    'profile.data.hint': 'Your history, sessions and streak live only in this browser.',
+    'profile.data.clearHistory': 'Clear topic history',
+    'profile.data.clearHistoryDone': 'Topic history cleared.',
+    'profile.data.clearAll': 'Delete all my data',
+    'profile.data.clearAllHint': 'Deletes history, sessions, streak and practice preferences.',
+    'profile.data.clearAllDone': 'All your data has been deleted.',
+    'profile.data.confirmQuestion': "Are you sure? This can't be undone.",
+    'profile.data.confirm': 'Yes, delete',
+    'profile.data.cancel': 'Cancel',
     'improvise.title': 'Improvise',
     'improvise.instructions':
       'Hit Start and the roulette will pick a random topic. Then choose how long to speak… and improvise away!',

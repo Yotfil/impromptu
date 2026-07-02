@@ -1,0 +1,15 @@
+<!--
+  Tarjeta neomórfica de sección. El heading agrupa semánticamente el control
+  proyectado; el hint es opcional (solo se pinta si el padre lo pasa).
+-->
+<section class="section">
+  <div class="section__text">
+    <h2 class="section__title">{{ title() }}</h2>
+    @if (hint()) {
+      <p class="section__hint">{{ hint() }}</p>
+    }
+  </div>
+  <div class="section__control">
+    <ng-content />
+  </div>
+</section>

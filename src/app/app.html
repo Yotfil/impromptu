@@ -17,9 +17,10 @@
     <div class="topbar__controls">
       <app-language-selector />
       <app-theme-toggle />
-      <button type="button" class="icon-btn avatar" [attr.aria-label]="i18n.t('app.profile')">
+      <!-- Acceso al perfil: es NAVEGACIÓN (no una acción), por eso es un <a>. -->
+      <a class="icon-btn avatar" routerLink="/profile" [attr.aria-label]="i18n.t('app.profile')">
         <mat-icon aria-hidden="true">person</mat-icon>
-      </button>
+      </a>
     </div>
   </div>
 </header>

@@ -1,0 +1,65 @@
+<!--
+  Dos acciones destructivas, cada una con su confirmación inline en dos pasos.
+  Las referencias #confirmButton viven en ramas mutuamente excluyentes del
+  @if/@switch, así que como máximo existe UNA en el DOM (viewChild la resuelve).
+-->
+<div class="danger">
+  <!-- ── Borrar solo el historial de temas ─────────────────────────────────── -->
+  @if (pending() === 'history') {
+    <div class="danger__confirm-box">
+      <p class="danger__question">{{ i18n.t('profile.data.confirmQuestion') }}</p>
+      <div class="danger__actions">
+        <button
+          #confirmButton
+          type="button"
+          class="danger__button danger__button--confirm"
+          (click)="confirm()"
+        >
+          {{ i18n.t('profile.data.confirm') }}
+        </button>
+        <button type="button" class="danger__button" (click)="cancel()">
+          {{ i18n.t('profile.data.cancel') }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <button
+      type="button"
+      class="danger__button"
+      (click)="ask('history')"
+      [disabled]="pending() !== null"
+    >
+      {{ i18n.t('profile.data.clearHistory') }}
+    </button>
+  }
+
+  <!-- ── Borrar todos los datos (historial + sesiones + racha + preferencias) ─ -->
+  @if (pending() === 'all') {
+    <div class="danger__confirm-box">
+      <p class="danger__question">{{ i18n.t('profile.data.confirmQuestion') }}</p>
+      <div class="danger__actions">
+        <button
+          #confirmButton
+          type="button"
+          class="danger__button danger__button--confirm"
+          (click)="confirm()"
+        >
+          {{ i18n.t('profile.data.confirm') }}
+        </button>
+        <button type="button" class="danger__button" (click)="cancel()">
+          {{ i18n.t('profile.data.cancel') }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <button
+      type="button"
+      class="danger__button danger__button--destructive"
+      (click)="ask('all')"
+      [disabled]="pending() !== null"
+      [attr.title]="i18n.t('profile.data.clearAllHint')"
+    >
+      {{ i18n.t('profile.data.clearAll') }}
+    </button>
+  }
+</div>
