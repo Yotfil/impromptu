@@ -1,5 +1,3 @@
-@use '../../../styles/mixins' as mix;
-
 // Layout de la página (BEM). Sin tarjeta contenedora: el panel y el botón viven
 // directamente sobre el fondo base (neomorfismo).
 
@@ -12,33 +10,10 @@
   padding: var(--space-lg) var(--space-md) var(--space-xl);
 }
 
-// Enlace de vuelta al dashboard, como "chip" neomórfico (relieve que se hunde).
-.improvise__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
+// El chip "Volver" es el componente compartido app-back-link; aquí solo se
+// alinea a la izquierda dentro de la columna.
+app-back-link {
   align-self: flex-start;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
-  color: var(--app-text-secondary);
-  text-decoration: none;
-  font-weight: 600;
-  @include mix.neu-pressable;
-
-  &:hover {
-    color: var(--app-accent);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--app-accent);
-    outline-offset: 3px;
-  }
-
-  mat-icon {
-    font-size: 1.2rem;
-    width: 1.2rem;
-    height: 1.2rem;
-  }
 }
 
 .improvise__intro {

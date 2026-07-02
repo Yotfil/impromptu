@@ -8,11 +8,10 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
 import { TranslationService } from '@core/i18n/translation.service';
-import { storedSignal } from '@core/storage/stored-signal';
-import { DurationPicker } from './components/duration-picker/duration-picker';
+import { BackLink } from '@shared/ui/back-link/back-link';
+import { DurationPicker } from '@shared/ui/duration-picker/duration-picker';
+import { SpeechDuration } from '@shared/ui/duration-picker/speech-duration';
 import { PracticeControls } from './components/practice-controls/practice-controls';
 import { RouletteDisplay } from './components/roulette-display/roulette-display';
 import { SessionDone } from './components/session-done/session-done';
@@ -20,8 +19,8 @@ import { SpeechTimer } from './components/speech-timer/speech-timer';
 import { TopicHistory } from './components/topic-history/topic-history';
 import { HistoryItemView } from './models/history-item-view';
 import { PracticePhase } from './models/practice-phase';
-import { DEFAULT_SPEECH_DURATION, SpeechDuration } from './models/speech-duration';
 import { HistoryService } from './services/history.service';
+import { PracticePrefsService } from './services/practice-prefs.service';
 import { PracticeSessionsService } from './services/practice-sessions.service';
 import { RouletteService } from './services/roulette.service';
 import { SpeechTimerService } from './services/speech-timer.service';
@@ -46,8 +45,7 @@ import { TopicService } from './services/topic.service';
 @Component({
   selector: 'app-improvise-page',
   imports: [
-    RouterLink,
-    MatIconModule,
+    BackLink,
     RouletteDisplay,
     PracticeControls,
     DurationPicker,
@@ -69,14 +67,11 @@ export class ImprovisePage {
   private readonly topics = inject(TopicService);
 
   /**
-   * Duración preferida del discurso, persistida entre visitas. Vive en la
-   * página (no en el temporizador) porque es una PREFERENCIA del usuario, no
-   * estado del cronómetro; en el futuro la pantalla de ajustes la reutilizará.
+   * Duración preferida del discurso. Es la MISMA signal que edita la pantalla
+   * de perfil (singleton `PracticePrefsService`): una sola fuente de verdad.
    */
-  protected readonly preferredSec = storedSignal<SpeechDuration>(
-    'speakup.speechDuration',
-    DEFAULT_SPEECH_DURATION,
-  );
+  private readonly prefs = inject(PracticePrefsService);
+  protected readonly preferredSec = this.prefs.preferredDuration;
 
   /**
    * Fase única de la página, derivada de las dos FSMs. El orden importa: un

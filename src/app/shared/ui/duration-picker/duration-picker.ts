@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { TranslationService } from '@core/i18n/translation.service';
-import { SPEECH_DURATIONS, SpeechDuration } from '../../models/speech-duration';
+import { SPEECH_DURATIONS, SpeechDuration } from './speech-duration';
 
 /**
  * Selector de duración del discurso (60 / 90 / 120 s) como un "segmentado"
@@ -10,6 +10,9 @@ import { SPEECH_DURATIONS, SpeechDuration } from '../../models/speech-duration';
  * Componente de PRESENTACIÓN: recibe el valor activo por `input()` y avisa la
  * elección con `output()`. No sabe dónde se persiste la preferencia (eso es
  * cosa del contenedor), solo pinta y emite.
+ *
+ * Vive en `shared/ui` porque lo usan DOS features (el ejercicio y el perfil) —
+ * se promovió aquí cuando apareció el segundo caso real, no antes.
  *
  * Las etiquetas ("60 s") no pasan por i18n: los dígitos y el símbolo "s" de
  * segundos son neutrales entre los idiomas soportados.
